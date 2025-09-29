@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>سعيد محمود سيرة ذاتية</title>
+  <!-- المصدر: السيرة الذاتية المرفوعة من المستخدم --> 
+  <!-- filecite: turn0file0 -->
+  <meta name="description" content="صحفي وكاتب صحفي مصري بخبرة 17 عاماً في إدارة غرف الأخبار والتحرير الرقمي، عضو الجمعية العمومية لنقابة الصحفيين المصرية.">
+  <meta name="author" content="سعيد محمود">
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent-1:#7c3aed;
+      --accent-2:#06b6d4;
+      --text:#0f172a;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --radius:14px;
+      --print-bg: #ffffff;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220;
+      --card:#071227;
+      --muted:#9aa4b2;
+      --accent-1:#8b5cf6;
+      --accent-2:#06b6d4;
+      --text:#e6eef8;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --print-bg: #0b1220;
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Arial", sans-serif;
+      background:linear-gradient(180deg, var(--bg), rgba(0,0,0,0.02));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      scroll-behavior:smooth;
+      padding:20px;
+    }
+
+    /* Header */
+    header.site-header{
+      position:relative;
+      border-radius:var(--radius);
+      overflow:hidden;
+      padding:28px;
+      margin-bottom:18px;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      color:white;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    header .meta{
+      flex:1;
+    }
+    header h1{margin:0;font-size:1.6rem;letter-spacing:0.5px}
+    header p.role{margin:6px 0 0;opacity:0.95}
+    header .actions{display:flex;gap:10px;align-items:center}
+    .chip{background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:999px;font-weight:600;font-size:0.95rem}
+
+    /* Layout */
+    .container{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+    @media (max-width:920px){ .container{grid-template-columns:1fr} }
+
+    /* Sidebar */
+    aside.sidebar{
+      position:sticky;top:24px;
+      background:var(--card);
+      padding:18px;border-radius:12px;box-shadow:var(--shadow);
+      height:fit-content;
+    }
+    .contact-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .contact-item{display:flex;gap:10px;align-items:center}
+    .icon{width:38px;height:38px;flex:0 0 38px;display:inline-grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.03),rgba(0,0,0,0.01))}
+    .small{font-size:0.95rem;color:var(--muted)}
+
+    /* Main */
+    main{min-height:200px}
+    section.card{
+      background:var(--card);
+      padding:18px;border-radius:12px;box-shadow:var(--shadow);
+      margin-bottom:16px;opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1);
+    }
+    section.card.revealed{opacity:1;transform:none}
+
+    h2.section-title{margin:0 0 10px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+    p.lead{margin:6px 0;color:var(--muted)}
+
+    /* Timeline */
+    .timeline{position:relative;padding:12px 8px}
+    .timeline::before{content:"";position:absolute;right:22px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,var(--accent-1),var(--accent-2));border-radius:99px;opacity:0.25}
+    .timeline-item{position:relative;padding:14px 18px;margin-bottom:12px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+    .timeline-item .time{font-weight:700;color:var(--accent-1);font-size:0.95rem}
+    .timeline-item .title{font-weight:700;margin-top:6px}
+    .timeline-item .meta{font-size:0.92rem;color:var(--muted);margin-top:6px}
+
+    @media (max-width:720px){
+      .timeline::before{right:10px}
+      .container{padding-bottom:60px}
+    }
+
+    /* Skills cards */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{flex:1 1 180px;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);min-width:160px}
+    .skill .bar{height:10px;background:rgba(0,0,0,0.06);border-radius:999px;margin-top:8px;overflow:hidden}
+    .skill .bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2))}
+
+    /* Projects / lists */
+    ul.clean{padding-left:18px;margin:8px 0}
+    li{margin:6px 0}
+
+    /* Floating back to top */
+    #toTop{
+      position:fixed;left:18px;bottom:18px;width:48px;height:48px;border-radius:12px;border:none;
+      background:var(--accent-1);color:white;box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;cursor:pointer;
+      z-index:999;
+    }
+
+    /* Buttons */
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+    .btn.primary{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+    .switch{display:inline-flex;gap:8px;align-items:center;padding:6px;border-radius:999px;background:rgba(255,255,255,0.12)}
+
+    /* Footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.92rem}
+
+    /* Print rules */
+    @media print{
+      body{background:var(--print-bg);padding:8mm}
+      header.site-header{background:transparent;color:var(--text);box-shadow:none}
+      aside.sidebar{position:static;page-break-inside:avoid}
+      #toTop, .theme-switch, .print-btn, .download-original{display:none}
+      section.card{page-break-inside:avoid}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important}
+    }
+
+    /* subtle hover */
+    a,button{transition:transform .12s ease, box-shadow .12s ease}
+    a:hover,button:hover{transform:translateY(-2px)}
+
+    /* small utilities */
+    .muted{color:var(--muted);font-size:0.95rem}
+    .sep{height:8px}
+  </style>
+</head>
+<body>
+  <!--
+    ملاحظة: هذا الملف أنشئ بناءً على السيرة الذاتية المرفوعة. أي بيانات مفقودة تم الإشارة إليها بتعليقات HTML.
+    مصدر الملف الأصلي: الملف المرفوع من المستخدم. filecite: turn0file0
+  -->
+
+  <header class="site-header" role="banner" aria-label="رأس السيرة">
+    <div class="meta">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="chip" aria-hidden="true">صحفي · مدير تحرير</div>
+        <div>
+          <h1 id="name">سعيد محمود</h1>
+          <p class="role">صحفي وكاتب صحفي مصري — خبرة 17 عاماً في التحرير وإدارة غرف الأخبار</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">تاريخ الميلاد: 9 فبراير 1981 · الحالة الاجتماعية: متزوج · الجنسية: مصري</p>
+      <p class="small">الخدمة العسكرية: انتهت أداء الخدمة إلى احتياط في 1 أبريل 2008</p>
+    </div>
+
+    <div class="actions" aria-hidden="false">
+      <button class="btn primary print-btn" onclick="window.print()" aria-label="طباعة السيرة">
+        🖨 طباعة
+      </button>
+      <!-- رابط لتحميل السيرة الأصلية (المرفوعة) -->
+      <a class="btn ghost download-original" href="sandbox:/mnt/data/السيرة الذاتية للصحفي سعيد محمود 1.pdf" download aria-label="تحميل السيرة الأصلية">
+        ⤓ تحميل السيرة الأصلية
+      </a>
+
+      <div class="theme-switch" style="margin-top:6px">
+        <button id="themeToggle" class="switch" aria-label="تبديل الوضع الفاتح والداكن" title="تبديل الوضع">
+          🌗 <span id="themeLabel" style="font-weight:700; margin-inline-start:6px">داكن/فاتح</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" role="complementary" aria-label="معلومات التواصل والملف">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>معلومات التواصل</strong>
+        <small class="muted">مصدر: السيرة الأصلية</small>
+      </div>
+      <div class="contact-list" role="list">
+        <div class="contact-item" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- email SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 6.5v11c0 .8.7 1.5 1.5 1.5h15c.8 0 1.5-.7 1.5-1.5v-11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 6l-9 6-9-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700">البريد الإلكتروني</div>
+            <div class="small">saeedseyam2@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="contact-item" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- phone SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12.97.36 1.92.71 2.82a2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.26-1.26a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.82.71A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700">الهاتف</div>
+            <!-- ملاحظة: رقم الهاتف غير موجود في الملف الأصلي -->
+            <div class="small"><!-- ملاحظة: البيانات ناقصة هنا -->رقم الهاتف غير مذكور</div>
+          </div>
+        </div>
+
+        <div class="contact-item" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- location SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="2.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700">الموقع</div>
+            <div class="small">القاهرة، مصر</div>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <div>
+          <strong>روابط</strong>
+          <ul class="clean" aria-label="روابط">
+            <li>البريد: saeedseyam2@gmail.com</li>
+            <li><!-- ملاحظة: روابط اجتماعية/مهنية غير مذكورة في السيرة --> <!-- ملاحظة: البيانات ناقصة هنا -->لا توجد روابط مذكورة</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <main role="main" aria-label="المحتوى الرئيسي">
+      <!-- نبذة مختصرة -->
+      <section id="summary" class="card" role="region" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle" class="section-title">1. نبذة مختصرة</h2>
+        <p class="lead">
+          <!-- استخدمت نص مُلخّص اعتماداً على السيرة الأصلية -->
+          صحفي وكاتب صحفي مصري بخبرة 17 عاماً في تولي مناصب تحريرية وإدارة غرف الأخبار بالمؤسسات الصحفية المصرية والعربية. عضو الجمعية العمومية لنقابة الصحفيين المصرية، مختص بالمحتوى الرقمي وإدارة الفرق التحريرية.
+        </p>
+      </section>
+
+      <!-- الخبرات العملية (تايملاين) -->
+      <section id="experience" class="card" role="region" aria-labelledby="expTitle">
+        <h2 id="expTitle" class="section-title">2. الخبرات العملية</h2>
+        <div class="timeline" aria-live="polite">
+          <!-- Entries: تم استخراجها كما وردت في الملف، مرتبة تقريبياً من الأحدث للأقدم بحسب النص -->
+          <article class="timeline-item" aria-label="الخبرة الحالية">
+            <div class="time">الآن وحتى 2024</div>
+            <div class="title">مدير تحرير — موقع مصر تليجراف</div>
+            <div class="meta">مذكور في السيرة كمنصب حالي حتى 2024.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2022 - 2024</div>
+            <div class="title">محرر — تطبيق الزبدة (الكويتي)</div>
+            <div class="meta">عمل كمحرر لتطبيق "الزبدة".</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2022</div>
+            <div class="title">مقدم برنامج — والناس القاهرة (برنامج حديث القاهرة ديسك)</div>
+            <div class="meta">مذكور كظهور برامجي عام 2022.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2019 - 2022</div>
+            <div class="title">مدير تحرير — جريدة الطريق</div>
+            <div class="meta">إدارة التحرير بالموقع/الجريدة المذكورة.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2019 - 2020</div>
+            <div class="title">كاتب محتوى — موقع فنور</div>
+            <div class="meta">كتابة محتوى رقمي.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2020 - 2022</div>
+            <div class="title">كاتب محتوى — موقع الميزان</div>
+            <div class="meta">كتابة محتوى رقمي لدى الموقع.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2017 - 2018</div>
+            <div class="title">مدير تحرير قسم "الوطن ألوان" — جريدة الوطن (الموقع الإلكتروني)</div>
+            <div class="meta">قيادة قسم الترفيه/ألوان بالموقع.</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2016</div>
+            <div class="title">مسؤول النشر والتحرير بالموقع — جريدة الوطن</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2015 - 2016</div>
+            <div class="title">قائم بأعمال مدير ومحرر موقع — جريدة الشروق (الموقع الإلكتروني)</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2014 - 2015</div>
+            <div class="title">سكرتير ومدير شفت — موقع مصر.دوت</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2014</div>
+            <div class="title">رئيس قسم "الآخر م" — جريدة الوطن</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2012 - 2014</div>
+            <div class="title">سكرتير تحرير — جريدة الوطن (الموقع الإلكتروني)</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2011 - 2012</div>
+            <div class="title">مدير تحرير مجلة كلمتنا (الإصدار الإلكتروني)</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2010 - 2012</div>
+            <div class="title">مسئول عن قسم "احكي" — مجلة كلمتنا (الموقع الإلكتروني)</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2009 - 2011</div>
+            <div class="title">سكرتير تحرير — مجلة كلمتنا</div>
+            <div class="meta"></div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">2008 - 2009</div>
+            <div class="title">--</div>
+            <div class="meta"><!-- ملاحظة: الإدخالات الأقدم غير واضحة في الملف الأصلي --></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- التعليم والشهادات -->
+      <section id="education" class="card" role="region" aria-labelledby="eduTitle">
+        <h2 id="eduTitle" class="section-title">3. التعليم والشهادات</h2>
+        <div>
+          <strong>الدرجة الجامعية</strong>
+          <p class="small">ليسانس حقوق — جامعة القاهرة, 2005</p>
+        </div>
+
+        <div class="sep"></div>
+        <div>
+          <strong>الدورات التدريبية</strong>
+          <ul class="clean">
+            <li>دورة "قضايا النشر والقذف" — جريدة الوطن. <!-- ملاحظة: التفاصيل التاريخية غير مذكورة --></li>
+            <li>دورة "الأخطاء اللغوية الشائعة" — جريدة الوطن.</li>
+            <li>دورة بالمعهد الدنماركي الإعلامي (المصريون للحوار) — <!-- ملاحظة: التاريخ غير مذكور --></li>
+            <li>دورة "دليل الإرشادات التحريرية للصحفيين المصريين".</li>
+            <li>دورة TV Production — Media Cairo / OPEN Media Hub (برعاية الاتحاد الأوروبي).</li>
+            <li>دورة إدارة غرف الأخبار بالصحف والمواقع الإلكترونية.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- المهارات -->
+      <section id="skills" class="card" role="region" aria-labelledby="skillsTitle">
+        <h2 id="skillsTitle" class="section-title">4. المهارات</h2>
+        <p class="small">المهارات مُستخرجة من المسميات الوظيفية والأنشطة الواردة في السيرة.</p>
+        <div class="skills" role="list" aria-label="مهارات">
+          <div class="skill" role="listitem" aria-label="التحرير وإدارة التحرير">
+            <div style="font-weight:700">التحرير وإدارة غرف الأخبار</div>
+            <div class="bar" aria-hidden="true"><span style="width:92%"></span></div>
+          </div>
+          <div class="skill" role="listitem" aria-label="المحتوى الرقمي">
+            <div style="font-weight:700">المحتوى الرقمي وإدارة الفرق</div>
+            <div class="bar" aria-hidden="true"><span style="width:88%"></span></div>
+          </div>
+          <div class="skill" role="listitem" aria-label="التقديم التلفزيوني">
+            <div style="font-weight:700">الظهور التلفزيوني وتقديم البرامج</div>
+            <div class="bar" aria-hidden="true"><span style="width:70%"></span></div>
+          </div>
+          <div class="skill" role="listitem" aria-label="كتابة المحتوى">
+            <div style="font-weight:700">كتابة محتوى رقمي وصحفي</div>
+            <div class="bar" aria-hidden="true"><span style="width:86%"></span></div>
+          </div>
+        </div>
+
+        <!-- إذا كانت هناك مهارات ناقصة، نذكر تعليق -->
+        <!-- ملاحظة: الملف الأصلي لم يضم قائمة محددة للمهارات التقنية مثل أدوات CMS أو برامج تحرير محددة -->
+      </section>
+
+      <!-- المشاريع (اختياري) -->
+      <section id="projects" class="card" role="region" aria-labelledby="projTitle">
+        <h2 id="projTitle" class="section-title">5. المشاريع</h2>
+        <p class="small">لا توجد قائمة مشاريع واضحة في السيرة الأصلية. <!-- ملاحظة: البيانات ناقصة هنا --> </p>
+      </section>
+
+      <!-- الدورات والجوائز -->
+      <section id="awards" class="card" role="region" aria-labelledby="awardsTitle">
+        <h2 id="awardsTitle" class="section-title">6. الدورات والجوائز</h2>
+        <p class="small">تم سرد عدد من الدورات التدريبية في قسم التدريب أعلاه. لم تُذكر جوائز صريحة في السيرة.</p>
+      </section>
+
+      <!-- اللغات -->
+      <section id="languages" class="card" role="region" aria-labelledby="langTitle">
+        <h2 id="langTitle" class="section-title">7. اللغات</h2>
+        <ul class="clean" aria-label="اللغات">
+          <li>العربية — اللغة الأم</li>
+          <li><!-- ملاحظة: السيرة الأصلية لم تذكر لغات أخرى -->لم تذكر لغات أخرى</li>
+        </ul>
+      </section>
+
+      <!-- وسائل التواصل -->
+      <section id="contacts" class="card" role="region" aria-labelledby="contTitle">
+        <h2 id="contTitle" class="section-title">8. وسائل التواصل</h2>
+        <p class="small">البريد الإلكتروني: saeedseyam2@gmail.com</p>
+        <p class="small">الهاتف: <!-- ملاحظة: بيانات الهاتف غير متوفرة في الملف الأصلي --> لم يذكر</p>
+        <p class="small">المصدر: الملف المرفوع. filecite: turn0file0</p>
+      </section>
+
+      <footer role="contentinfo">
+        <p>ملف السيرة صادر عن بيانات المستخدم المرفوعة. لطباعة نظيفة: استخدام زر "طباعة" أعلاه. </p>
+      </footer>
+    </main>
+  </div>
+
+  <button id="toTop" aria-label="العودة للأعلى" title="العودة للأعلى">↑</button>
+
+  <script>
+    /* ====== بيانات JSON-LD ====== */
+    (function(){
+      const ld = {
+        "@context":"https://schema.org",
+        "@type":"Person",
+        "name":"سعيد محمود",
+        "jobTitle":"صحفي ومدير تحرير",
+        "email":"mailto:saeedseyam2@gmail.com",
+        /* ملاحظة: الهاتف غير مذكور في الملف الأصلي */
+        "telephone":"", 
+        "address": {
+          "@type":"PostalAddress",
+          "addressLocality":"القاهرة",
+          "addressCountry":"مصر"
+        },
+        "sameAs":[]
+      };
+      const s = document.createElement('script');
+      s.type='application/ld+json';
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    })();
+
+    /* ====== ثيم محفوظ في localStorage ====== */
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const label = document.getElementById('themeLabel');
+      const saved = localStorage.getItem('cv_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      btn.addEventListener('click', ()=> {
+        const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('cv_theme', next);
+      });
+    })();
+
+    /* ====== Scroll reveal مع IntersectionObserver ====== */
+    (function(){
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('revealed');
+            observer.unobserve(e.target);
+          }
+        });
+      }, {threshold:0.12});
+      document.querySelectorAll('section.card, .timeline-item').forEach(el => observer.observe(el));
+    })();
+
+    /* ====== زر العودة للأعلى ====== */
+    (function(){
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', ()=> {
+        if(window.scrollY > 300) toTop.style.display = 'flex';
+        else toTop.style.display = 'none';
+      });
+      toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+    })();
+
+    /* ====== ضمان عدم أخطاء Console عند غياب بيانات ====== */
+    (function(){
+      // تأكيد وجود عناصر متوقعة
+      if(!document.getElementById('name')) console.warn('اسم غير موجود');
+    })();
+
+    /* ====== تحميل السيرة الأصلية: ضمان عمل الزر إن وُجد الملف على نفس السيرفر.
+       ملاحظة: الرابط يشير إلى المسار الذي زود به النظام: /mnt/data/...  */
+    // لا نغير الرابط هنا؛ يُترك كما هو في العنصر <a> أعلاه.
+
+    /* Accessibility enhancements */
+    (function(){
+      document.querySelectorAll('section.card').forEach((sec,i)=>{
+        if(!sec.getAttribute('aria-labelledby')){
+          sec.setAttribute('aria-labelledby','section-'+i);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
